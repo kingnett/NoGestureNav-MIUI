@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFF5F5F5">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="全面屏手势屏蔽"
+                android:textSize="20sp"
+                android:textColor="#FF222222"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="勾选需要禁用手势的应用；被勾选的应用内，全面屏手势将被屏蔽，可用音量上+下退出。"
+                android:textSize="13sp"
+                android:textColor="#FF666666" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="LSPosed 作用域请勾选：System UI、系统框架(android)、桌面(com.miui.home)，然后重启。"
+                android:textSize="12sp"
+                android:textColor="#FFB06000"
+                android:background="#FFFFF3E0"
+                android:padding="10dp" />
+
+            <CheckBox
+                android:id="@+id/cb_enable"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="总开关：启用手势屏蔽"
+                android:textSize="15sp" />
+
+            <CheckBox
+                android:id="@+id/cb_home"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="禁用底部上滑回桌面"
+                android:textSize="15sp" />
+
+            <CheckBox
+                android:id="@+id/cb_recents"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="禁用上滑进入最近任务"
+                android:textSize="15sp" />
+
+            <CheckBox
+                android:id="@+id/cb_back"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="禁用侧滑返回"
+                android:textSize="15sp" />
+
+            <CheckBox
+                android:id="@+id/cb_volume"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="音量上 + 下 同时按退出应用"
+                android:textSize="15sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="12dp">
+
+                <EditText
+                    android:id="@+id/et_search"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="搜索应用名称或包名"
+                    android:singleLine="true"
+                    android:textSize="14sp" />
+
+                <Button
+                    android:id="@+id/btn_select_all"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="全选"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_count"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="已选择 0 个应用"
+                android:textSize="13sp"
+                android:textColor="#FF444444" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <ListView
+        android:id="@+id/list_apps"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="#FFE0E0E0"
+        android:dividerHeight="1dp"
+        android:fastScrollEnabled="true" />
+
+    <Button
+        android:id="@+id/btn_save"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="保存设置"
+        android:textSize="16sp" />
+
+</LinearLayout>

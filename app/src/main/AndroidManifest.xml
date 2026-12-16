@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Android 11+ 包可见性：允许枚举所有已安装应用（含第三方） -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+
+    <!-- 兜底声明：可启动的应用对本 App 可见 -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:label="手势守卫"
+        android:allowBackup="false"
+        android:theme="@style/AppTheme">
+
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true" />
+        <meta-data
+            android:name="xposeddescription"
+            android:value="Per-app full-screen gesture blocker. Select apps in the app UI, then enable scope for Launcher + System Framework." />
+        <meta-data
+            android:name="xposedminversion"
+            android:value="82" />
+        <!-- 推荐作用域：Launcher + 系统框架 + SystemUI -->
+        <meta-data
+            android:name="xposedscope"
+            android:resource="@array/xposed_scope" />
+
+        <!-- 跨进程配置：Hook 所在系统进程通过 Binder 读取，绕开文件 SELinux 限制 -->
+        <provider
+            android:name=".ConfigProvider"
+            android:authorities="com.example.nogesturenav.config"
+            android:exported="true"
+            android:grantUriPermissions="true" />
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="true"
+            android:label="手势守卫">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>
